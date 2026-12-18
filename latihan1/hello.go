@@ -6,15 +6,11 @@ func main() {
 	var kar rune
 
 	for {
-		fmt.Print("Masukkan huruf (ketik 0 untuk berhenti): ")
-		fmt.Scanf("%c\n", &kar) // Pakai %c\n supaya tombol Enter tidak ikut terbaca di putaran berikutnya
+		fmt.Print("Masukkan huruf: ")
+		fmt.Scanf("%c\n", &kar)
 
-		if kar == '0' {
-			fmt.Println("Program selesai.")
-			break
-		}
-
-		if (kar == 'a') || (kar == 'i') || (kar == 'u') || (kar == 'e') || (kar == 'o') {
+		if (kar == 'a') || (kar == 'i') || (kar == 'u') || (kar == 'e') || (kar == 'o') ||
+			(kar == 'A') || (kar == 'I') || (kar == 'U') || (kar == 'E') || (kar == 'O') {
 			fmt.Println("vokal")
 		} else {
 			fmt.Println("konsonan")

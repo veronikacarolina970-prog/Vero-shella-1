@@ -3,11 +3,15 @@ package main
 import "fmt"
 
 func main() {
-	var kar rune
-	fmt.Scan(&kar)
-	if (kar == 'a') || (kar == 'i') || (kar == 'u') || (kar == 'e') || (kar == 'o') {
-		fmt.Println("vokal")
-	} else {
-		fmt.Println("konsonan")
+	var i, n, d, lebar int
+	fmt.Scan(&n)
+	if n > 0 {
+		for i = 1; i < n; i++ {
+			fmt.Scan(&lebar)
+			if lebar > d {
+				d = lebar
+			}
+		}
+		fmt.Println(d)
 	}
 }
