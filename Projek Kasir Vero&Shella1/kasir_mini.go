@@ -4,41 +4,49 @@ import "fmt"
 
 func main() {
 	var jawab, namaBarang, buang string
-	var jumlahJenis, jumlahBeli, i int
+	var jumlahJenis, jumlahBeli, i, n int
 	var hargaSatuan, subtotal, totalBelanja, persenDiskon, nominalDiskon, totalBayar, uangBayar, kembalian float32
+	var adaError, validJumlah bool
 
 	jawab = "y"
 	for jawab == "y" || jawab == "Y" {
 		fmt.Println("=== KASIR TOKO MINI ===")
-		for {
-			fmt.Println("Masukkan jumlah jenis barang: ")
-			n, err := fmt.Scan(&jumlahJenis)
 
-			if err != nil || n != 1 || jumlahJenis <= 0 {
+		jumlahJenis = 0
+		validJumlah = false
+		for !validJumlah {
+			fmt.Print("Masukkan jumlah jenis barang: ")
+			var err error
+			n, err = fmt.Scan(&jumlahJenis)
+			adaError = err != nil
+
+			if adaError || n != 1 || jumlahJenis <= 0 {
 				fmt.Println("Jumlah jenis barang harus berupa angka bulat lebih dari 0. Masukkan lagi:")
-				fmt.Scan(&buang)
+				fmt.Scanln(&buang)
 				jumlahJenis = 0
-				continue
+			} else {
+				validJumlah = true
 			}
-			break
 		}
+
 		totalBelanja = 0
 		for i = 1; i <= jumlahJenis; i++ {
 			fmt.Println("Barang ke-", i)
-			fmt.Println("Nama barang: ")
+
+			fmt.Print("Nama barang: ")
 			fmt.Scan(&namaBarang)
 
-			fmt.Println("Harga satuan: ")
+			fmt.Print("Harga satuan: ")
 			fmt.Scan(&hargaSatuan)
 			for hargaSatuan < 0 {
-				fmt.Println("Harga tidak boleh negatif. Masukkan lagi: ")
+				fmt.Print("Harga tidak boleh negatif. Masukkan lagi: ")
 				fmt.Scan(&hargaSatuan)
 			}
 
-			fmt.Println("Jumlah beli: ")
+			fmt.Print("Jumlah beli: ")
 			fmt.Scan(&jumlahBeli)
 			for jumlahBeli <= 0 {
-				fmt.Println("Jumlah beli harus lebih dari 0. Masukkan lagi: ")
+				fmt.Print("Jumlah beli harus lebih dari 0. Masukkan lagi: ")
 				fmt.Scan(&jumlahBeli)
 			}
 
@@ -61,17 +69,17 @@ func main() {
 		fmt.Println("Potongan Diskon  : ", nominalDiskon)
 		fmt.Println("Total Bayar      : ", totalBayar)
 
-		fmt.Println("Masukkan uang bayar: ")
+		fmt.Print("Masukkan uang bayar: ")
 		fmt.Scan(&uangBayar)
 		for uangBayar < totalBayar {
-			fmt.Println("Uang pembayaran kurang! Masukkan nominal yang cukup: ")
+			fmt.Print("Uang pembayaran kurang! Masukkan nominal yang cukup: ")
 			fmt.Scan(&uangBayar)
 		}
 
 		kembalian = uangBayar - totalBayar
 		fmt.Println("Kembalian        : ", kembalian)
 
-		fmt.Println("Transaksi lagi? (y/n): ")
+		fmt.Print("Transaksi lagi? (y/n): ")
 		fmt.Scan(&jawab)
 	}
 
