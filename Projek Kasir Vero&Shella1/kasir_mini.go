@@ -3,20 +3,25 @@ package main
 import "fmt"
 
 func main() {
-	var jawab, namaBarang string
+	var jawab, namaBarang, buang string
 	var jumlahJenis, jumlahBeli, i int
 	var hargaSatuan, subtotal, totalBelanja, persenDiskon, nominalDiskon, totalBayar, uangBayar, kembalian float32
 
 	jawab = "y"
 	for jawab == "y" || jawab == "Y" {
 		fmt.Println("=== KASIR TOKO MINI ===")
-		fmt.Println("Masukkan jumlah jenis barang: ")
-		fmt.Scan(&jumlahJenis)
-		for jumlahJenis <= 0 {
-			fmt.Println("Jumlah jenis barang harus lebih dari 0. Masukkan lagi: ")
-			fmt.Scan(&jumlahJenis)
-		}
+		for {
+			fmt.Println("Masukkan jumlah jenis barang: ")
+			n, err := fmt.Scan(&jumlahJenis)
 
+			if err != nil || n != 1 || jumlahJenis <= 0 {
+				fmt.Println("Jumlah jenis barang harus berupa angka bulat lebih dari 0. Masukkan lagi:")
+				fmt.Scan(&buang)
+				jumlahJenis = 0
+				continue
+			}
+			break
+		}
 		totalBelanja = 0
 		for i = 1; i <= jumlahJenis; i++ {
 			fmt.Println("Barang ke-", i)
