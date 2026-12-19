@@ -4,46 +4,56 @@ import "fmt"
 
 func main() {
 	var jawab, namaBarang, buang string
-	var jumlahJenis, jumlahBeli, i int
-	var hargaSatuan, subtotal, totalBelanja, persenDiskon, nominalDiskon, totalBayar, uangBayar, kembalian float32
+	var jumlahJenis, jumlahBeli, i, n int
+	var hargaSatuan, subTotal, totalBelanja, persenDiskon, nominalDiskon, totalBayar, uangBayar, kembalian float32
+	var err error
 
 	jawab = "y"
 	for jawab == "y" || jawab == "Y" {
 		fmt.Println("=== KASIR TOKO MINI ===")
-		for {
-			fmt.Println("Masukkan jumlah jenis barang: ")
-			n, err := fmt.Scan(&jumlahJenis)
 
+		jumlahJenis = 0
+		fmt.Print("Masukkan jumlah jenis barang: ")
+		for jumlahJenis <= 0 {
+			n, err = fmt.Scan(&jumlahJenis)
 			if err != nil || n != 1 || jumlahJenis <= 0 {
-				fmt.Println("Jumlah jenis barang harus berupa angka bulat lebih dari 0. Masukkan lagi:")
-				fmt.Scan(&buang)
+				fmt.Print("Harus angka bulat > 0: ")
+				fmt.Scanln(&buang)
 				jumlahJenis = 0
-				continue
 			}
-			break
 		}
+
 		totalBelanja = 0
 		for i = 1; i <= jumlahJenis; i++ {
 			fmt.Println("Barang ke-", i)
-			fmt.Println("Nama barang: ")
+
+			fmt.Print("Nama barang: ")
 			fmt.Scan(&namaBarang)
 
-			fmt.Println("Harga satuan: ")
-			fmt.Scan(&hargaSatuan)
+			hargaSatuan = -1
+			fmt.Print("Harga satuan: ")
 			for hargaSatuan < 0 {
-				fmt.Println("Harga tidak boleh negatif. Masukkan lagi: ")
-				fmt.Scan(&hargaSatuan)
+				n, err = fmt.Scan(&hargaSatuan)
+				if err != nil || n != 1 || hargaSatuan < 0 {
+					fmt.Print("Harga tidak boleh negatif / harus angka. Masukkan lagi: ")
+					fmt.Scanln(&buang)
+					hargaSatuan = -1
+				}
 			}
 
-			fmt.Println("Jumlah beli: ")
-			fmt.Scan(&jumlahBeli)
+			jumlahBeli = 0
+			fmt.Print("Jumlah beli: ")
 			for jumlahBeli <= 0 {
-				fmt.Println("Jumlah beli harus lebih dari 0. Masukkan lagi: ")
-				fmt.Scan(&jumlahBeli)
+				n, err = fmt.Scan(&jumlahBeli)
+				if err != nil || n != 1 || jumlahBeli <= 0 {
+					fmt.Print("Jumlah beli harus angka bulat > 0. Masukkan lagi: ")
+					fmt.Scanln(&buang)
+					jumlahBeli = 0
+				}
 			}
 
-			subtotal = hargaSatuan * float32(jumlahBeli)
-			totalBelanja = totalBelanja + subtotal
+			subTotal = hargaSatuan * float32(jumlahBeli)
+			totalBelanja = totalBelanja + subTotal
 		}
 
 		if totalBelanja > 100000 {
@@ -61,18 +71,32 @@ func main() {
 		fmt.Println("Potongan Diskon  : ", nominalDiskon)
 		fmt.Println("Total Bayar      : ", totalBayar)
 
-		fmt.Println("Masukkan uang bayar: ")
-		fmt.Scan(&uangBayar)
+		uangBayar = -1
+		fmt.Print("Masukkan uang bayar: ")
 		for uangBayar < totalBayar {
-			fmt.Println("Uang pembayaran kurang! Masukkan nominal yang cukup: ")
-			fmt.Scan(&uangBayar)
+			n, err = fmt.Scan(&uangBayar)
+			if err != nil || n != 1 {
+				fmt.Print("Uang bayar harus berupa angka. Masukkan lagi: ")
+				fmt.Scanln(&buang)
+				uangBayar = -1
+			} else if uangBayar < totalBayar {
+				fmt.Print("Uang pembayaran kurang! Masukkan nominal yang cukup: ")
+			}
 		}
 
 		kembalian = uangBayar - totalBayar
 		fmt.Println("Kembalian        : ", kembalian)
 
-		fmt.Println("Transaksi lagi? (y/n): ")
-		fmt.Scan(&jawab)
+		jawab = ""
+		fmt.Print("Transaksi lagi? (y/n): ")
+		for jawab != "y" && jawab != "Y" && jawab != "n" && jawab != "N" {
+			n, err = fmt.Scan(&jawab)
+			if err != nil || n != 1 || (jawab != "y" && jawab != "Y" && jawab != "n" && jawab != "N") {
+				fmt.Print("Masukkan y atau n: ")
+				fmt.Scanln(&buang)
+				jawab = ""
+			}
+		}
 	}
 
 	fmt.Println("PROGRAM SELESAI. Terima Kasih")
